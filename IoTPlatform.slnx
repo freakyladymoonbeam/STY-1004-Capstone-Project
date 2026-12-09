@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/IotPlatform.Application/">
+    <Project Path="IotPlatform.Application/IoTPlatform.Application.csproj" />
+  </Folder>
+  <Folder Name="/IotPlatform.Domain/">
+    <Project Path="IotPlatform.Domain/IoTPlatform.Domain.csproj" />
+  </Folder>
+  <Folder Name="/IotPlatform.Infrastructure/">
+    <Project Path="IotPlatform.Infrastructure/IoTPlatform.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/IotPlatform.UnitTests/">
+    <Project Path="IotPlatform.UnitTests/IoTPlatform.UnitTests.csproj" />
+  </Folder>
+</Solution>
