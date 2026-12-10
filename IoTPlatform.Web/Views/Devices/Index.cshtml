@@ -1,0 +1,29 @@
+@model IEnumerable<IoTPlatform.Web.Models.DeviceAssetViewModel>
+
+@{
+    ViewData["Title"] = "Devices";
+}
+
+<h1>Devices</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Serial Number</th>
+            <th>Name</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var device in Model)
+    {
+        <tr>
+            <td>@device.Id</td>
+            <td>@device.SerialNumber</td>
+            <td>@device.Name</td>
+            <td>@device.Status</td>
+        </tr>
+    }
+    </tbody>
+</table>

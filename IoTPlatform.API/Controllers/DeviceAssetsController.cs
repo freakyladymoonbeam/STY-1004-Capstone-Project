@@ -23,7 +23,15 @@ public class DeviceAssetsController : ControllerBase
     {
         var devices = await _repository.GetAllAsync();
 
-        return Ok(devices);
+        var dtos = devices.Select(device => new DeviceAssetDto
+        {
+            Id = device.Id,
+            SerialNumber = device.SerialNumber,
+            Name = device.Name,
+            Status = device.Status.ToString()
+        });
+
+        return Ok(dtos);
     }
 
     [HttpGet("{id}")]
@@ -36,7 +44,15 @@ public class DeviceAssetsController : ControllerBase
             return NotFound();
         }
 
-        return Ok(device);
+        var dto = new DeviceAssetDto
+        {
+            Id = device.Id,
+            SerialNumber = device.SerialNumber,
+            Name = device.Name,
+            Status = device.Status.ToString()
+        };
+
+        return Ok(dto);
     }
 
     [HttpPost]
