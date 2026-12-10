@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using IoTPlatform.Application.Interfaces;
 using IoTPlatform.Application.DTOs;
 using IoTPlatform.Domain.Entities;
+using IoTPlatform.Domain.Exceptions;
 
 namespace IoTPlatform.API.Controllers;
 
@@ -57,6 +58,47 @@ public class DeviceAssetsController : ControllerBase
                 device);
         }
         catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var device = await _repository.GetByIdAsync(id);
+
+        if (device == null)
+        {
+            return NotFound();
+        }
+
+        await _repository.DeleteAsync(id);
+
+        return NoContent();
+    }
+
+    [HttpPut("{id}/status")]
+    public async Task<IActionResult> UpdateStatus(
+        int id,
+        UpdateDeviceStatusDto dto)
+    {
+        var device = await _repository.GetByIdAsync(id);
+
+        if (device == null)
+        {
+            return NotFound();
+        }
+
+        try
+        {
+            device.ChangeStatus(dto.Status);
+
+            await _repository.UpdateAsync(device);
+
+            return Ok(device);
+        }
+        catch (DomainException ex)
         {
             return BadRequest(ex.Message);
         }
