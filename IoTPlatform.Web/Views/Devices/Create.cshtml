@@ -1,0 +1,30 @@
+@model IoTPlatform.Web.Models.CreateDeviceAssetViewModel
+
+@{
+    ViewData["Title"] = "Create Device";
+}
+
+<h1>Create Device</h1>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label asp-for="SerialNumber" class="form-label"></label>
+        <input asp-for="SerialNumber" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="InstalledDate" class="form-label"></label>
+        <input asp-for="InstalledDate" type="datetime-local" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Create
+    </button>
+
+</form>

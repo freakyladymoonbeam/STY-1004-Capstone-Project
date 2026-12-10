@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using IoTPlatform.Application.DTOs;
@@ -48,5 +49,54 @@ public class DevicesController : Controller
             .ToList();
 
         return View(devices);
+    }
+
+    [HttpGet]
+    public IActionResult Create()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Create(
+        CreateDeviceAssetViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var client =
+            _httpClientFactory.CreateClient("IoTPlatformApi");
+
+        var dto = new CreateDeviceAssetDto
+        {
+            SerialNumber = model.SerialNumber,
+            Name = model.Name,
+            InstalledDate = model.InstalledDate
+        };
+
+        var json = JsonSerializer.Serialize(dto);
+
+        var content = new StringContent(
+            json,
+            Encoding.UTF8,
+            "application/json");
+
+        var response =
+            await client.PostAsync(
+                "api/DeviceAssets",
+                content);
+
+        if (response.IsSuccessStatusCode)
+        {
+            return RedirectToAction(nameof(Index));
+        }
+
+        ModelState.AddModelError(
+            "",
+            "Failed to create device.");
+
+        return View(model);
     }
 }
