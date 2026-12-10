@@ -1,0 +1,11 @@
+@IoTPlatform.API_HostAddress = http://localhost:5139
+
+GET {{IoTPlatform.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{IoTPlatform.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

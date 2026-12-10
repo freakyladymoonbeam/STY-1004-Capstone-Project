@@ -11,4 +11,5 @@
   <Folder Name="/IotPlatform.UnitTests/">
     <Project Path="IotPlatform.UnitTests/IoTPlatform.UnitTests.csproj" />
   </Folder>
+  <Project Path="IoTPlatform.API/IoTPlatform.API.csproj" />
 </Solution>
