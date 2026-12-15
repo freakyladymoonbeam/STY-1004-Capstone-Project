@@ -1,0 +1,196 @@
+STY-1004 CAPSTONE PROJECT - PROGRESS CHECKLIST
+Generated: 2026-12-15
+Project: STY-1004-Capstone-Project
+
+CURRENT VERIFICATION
+=====================
+[x] dotnet build succeeds.
+    - Result: 0 warnings and 0 errors.
+[x] dotnet test succeeds.
+    - Result: 6 passed, 0 failed, 0 skipped.
+[x] The Git working tree has no reported status changes before this file was added.
+
+PART 1 - FOUNDATION
+===================
+
+Solution and Architecture
+[x] Multi-project solution has Domain, Application, Infrastructure, and UnitTests projects.
+[x] IoTPlatform.Domain contains the core business entities and exceptions.
+[x] IoTPlatform.Application contains repository interfaces, DTOs, and a service contract.
+[x] IoTPlatform.Infrastructure contains EF Core infrastructure and SQL Server repositories.
+[x] IoTPlatform.UnitTests is an MSTest project.
+[x] IoTPlatform.Domain has zero package/project dependencies.
+[ ] Add value objects where appropriate for the domain model.
+
+Domain and Data Scope
+[x] DeviceAsset entity exists.
+[x] TelemetryMetric entity exists.
+[x] AlertRule entity exists.
+[x] MaintenanceLog entity exists.
+[x] DeviceAsset serial numbers enforce DEV-12345 format.
+[x] AlertRule minimum and maximum values must be positive and ordered.
+[x] DeviceAsset status transitions enforce lifecycle rules.
+[x] EF Core DbContext exists.
+[x] EF Core Fluent API entity configurations exist for all four entities.
+[x] Primary keys, foreign keys, indexes, and constraints are represented in entity configurations.
+[x] SQL Server repositories exist for all four entities.
+[x] Initial EF Core migration exists.
+[x] JsonSeedLoader exists.
+[ ] Add seed JSON files and use the loader in an application startup or seeding process.
+[ ] Expand domain validation for all required business invariants.
+
+Verification Suite
+[x] MSTest suite exists.
+[x] dotnet test passes.
+[x] AlertRule positive-range and ordered-range behavior has tests.
+[x] Valid and invalid DeviceAsset serial numbers have tests.
+[x] Registered-to-Active status transition has a test.
+[x] Active-to-Registered rejection has a test.
+[ ] Add AlertRule tests for both non-positive minimum values and non-positive maximum values.
+[ ] Add tests for DeviceAsset Active-to-Maintenance.
+[ ] Add tests for DeviceAsset Active-to-Retired.
+[ ] Add tests for DeviceAsset Maintenance-to-Active.
+[ ] Add tests for DeviceAsset Maintenance-to-Retired.
+[ ] Add tests for attempts to transition out of Retired.
+[ ] Add tests for repository contracts.
+[ ] Add tests for any invariants introduced for MaintenanceLog.
+[ ] Add tests for any invariants introduced for TelemetryMetric.
+[ ] Measure domain invariant coverage and expand tests until all domain invariant branches are covered.
+
+Architecture Blueprint
+[x] Architecture Blueprint PDF is committed at the project root:
+    JWS - STY-1004 - Architecture Blueprint Document.pdf
+[x] PDF was reported as complete for this project because it was already submitted before this analysis.
+[ ] Verify that the PDF includes the system overview/problem statement.
+[ ] Verify that the PDF includes the domain model/class diagram.
+[ ] Verify that the PDF includes the Entity Relationship Diagram.
+[ ] Verify that the PDF includes team contribution logs.
+[ ] Compare the generated migration tables and columns against the ERD.
+
+Part 1 Submission Checklist
+[x] The multi-project solution builds cleanly.
+[x] All currently created unit tests pass.
+[ ] EF Core migration tables have been explicitly checked against the ERD.
+[ ] Confirm that the Architecture Blueprint PDF contains all required diagrams and team contribution logs.
+[ ] Submit via LMS by all group members.
+[ ] LMS submission includes the public GitHub repository URL.
+
+PART 2 - API, UI, AND TESTING
+=============================
+
+ASP.NET Core API
+[x] ASP.NET Core Web API project exists.
+[x] Swagger/OpenAPI support is configured.
+[x] DeviceAssetsController provides GetAll, GetById, Create, Delete, and UpdateStatus actions.
+[ ] Keep all business rules in the domain and not in controllers.
+    - Serial and status rules are in the domain.
+    - IDeviceAssetService exists but has no implementation.
+[ ] Add API endpoints for TelemetryMetric.
+[ ] Add API endpoints for AlertRule.
+[ ] Add API endpoints for MaintenanceLog.
+[ ] Return consistent DTOs instead of exposing raw entities.
+    - Create currently returns a raw DeviceAsset.
+    - UpdateStatus currently returns a raw DeviceAsset.
+[ ] Implement IDeviceAssetService and route controller use cases through it.
+[ ] Configure the API connection string through environment or configuration values suitable for containers.
+
+User Interface
+[x] MVC Web project exists.
+[x] HttpClient is configured for API communication.
+[x] Device index/list view exists.
+[x] Device create view exists.
+[x] Device status update view exists.
+[ ] Cover telemetry workflows in the UI.
+[ ] Cover alert-rule workflows in the UI.
+[ ] Cover maintenance-log workflows in the UI.
+[ ] Replace the hardcoded local API address (http://localhost:5139/) with configuration suitable for local and container runs.
+
+Testing
+[x] Phase 1 unit tests still pass.
+[ ] Add API integration tests.
+[ ] Test successful and invalid device creation through the API.
+[ ] Test device retrieval and deletion through the API.
+[ ] Test valid and invalid status transitions through the API.
+[ ] Add repository integration or contract tests.
+
+Containerization
+[ ] Add a Dockerfile for IoTPlatform.API.
+[ ] Add a Dockerfile for IoTPlatform.Web.
+[ ] Add docker-compose.yml or compose.yaml at the project root.
+[ ] Add SQL Server to Docker Compose.
+[ ] Add environment variables for database and API configuration.
+[ ] Add health or readiness checks if appropriate.
+[ ] Configure EF Core migrations or database startup behavior.
+[ ] Seed data on startup or as part of the container setup.
+[ ] Verify docker compose up --build from a fresh clone.
+[ ] Verify the Web UI can communicate with the API inside Docker Compose.
+[ ] Verify SQL Server persists or initializes correctly on a clean run.
+[ ] Add .dockerignore files.
+
+Repository and README
+[ ] Expand README.md beyond the two-line project title.
+[ ] Document prerequisites and required tools.
+[ ] Document local build and test commands.
+[ ] Document database setup and EF Core migration commands.
+[ ] Document how to run the API and Swagger.
+[ ] Document how to run the Web UI.
+[ ] Document how to run docker compose up --build.
+[ ] Document environment variables and configuration.
+
+Presentation and Report
+[ ] Create presentation slides.
+[ ] Upload slides to Moodle before the presentation class.
+[ ] Create a 3-to-5-page technical report PDF.
+[ ] Update the architecture diagram in the technical report.
+[ ] Document key design decisions in the report.
+[ ] Summarize unit and integration test results in the report.
+[ ] Add a team contributions table.
+[ ] Include commit links in the team contributions table.
+
+GitHub and Team Ownership
+[ ] Verify that commits were made under each student's own GitHub account.
+[ ] Verify repository visibility is public.
+[ ] Check that commit authorship emails are associated with the correct GitHub accounts.
+    - Current shortlog shows 24 commits by jwarnersmith <jwarner1@mycambrian.ca>.
+    - Current shortlog shows 1 commit by Meg <jacquelinews1997@gmail.com>.
+[ ] Ensure every team member can explain their committed code for Q&A.
+
+BONUS - AZURE DEPLOYMENT
+========================
+[ ] Deploy the platform to Azure Container Apps or another suitable Azure service.
+[ ] Add a live URL to the README or report.
+[ ] Document deployment configuration and prerequisites.
+
+SUGGESTED NEXT STEPS
+====================
+1. Docker and fresh-clone run
+   - Add Dockerfiles for API and Web.
+   - Add docker-compose.yml with SQL Server.
+   - Replace hardcoded database and API URLs with environment/configuration values.
+   - Ensure migrations and seed data run when the containerized application starts.
+
+2. Service and controller architecture
+   - Add a concrete implementation of IDeviceAssetService.
+   - Move repository coordination and DTO mapping behind application services.
+   - Keep the API controllers focused on HTTP concerns.
+   - Return DTOs consistently.
+
+3. Feature completeness
+   - Add API and UI workflows for TelemetryMetric, AlertRule, and MaintenanceLog.
+   - Add JSON seed files for initial repository data.
+
+4. Tests
+   - Expand domain tests to cover every lifecycle transition and all positive-range branches.
+   - Add API integration tests using WebApplicationFactory or an equivalent test host.
+   - Add repository contract tests.
+
+5. Documentation
+   - Replace the README with setup, migration, test, Docker, Swagger, UI, and environment instructions.
+   - Update the architecture documentation from Phase 1 to the Phase 2 implementation.
+   - Prepare the technical report and presentation slides.
+
+6. Submission
+   - Upload slides before the presentation class.
+   - Submit the technical report PDF.
+   - Submit the public repository URL via LMS with all group members.
+   - Verify ownership and each team member's ability to explain their committed code.

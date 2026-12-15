@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using IoTPlatform.Application.Interfaces;
+using IoTPlatform.Application.Services;
 using IoTPlatform.Infrastructure.Data;
 using IoTPlatform.Infrastructure.Repositories;
 
@@ -21,6 +22,7 @@ builder.Services.AddScoped<IDeviceAssetRepository, DeviceAssetRepository>();
 builder.Services.AddScoped<IAlertRuleRepository, AlertRuleRepository>();
 builder.Services.AddScoped<IMaintenanceLogRepository, MaintenanceLogRepository>();
 builder.Services.AddScoped<ITelemetryMetricRepository, TelemetryMetricRepository>();
+builder.Services.AddScoped<IDeviceAssetService, DeviceAssetService>();
 
 var app = builder.Build();
 
