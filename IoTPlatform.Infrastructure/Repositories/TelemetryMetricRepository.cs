@@ -24,6 +24,14 @@ public class TelemetryMetricRepository : ITelemetryMetricRepository
         return await _context.TelemetryMetrics.ToListAsync();
     }
 
+    public async Task<IEnumerable<TelemetryMetric>> GetByDeviceAssetIdAsync(
+    int deviceAssetId)
+    {
+        return await _context.TelemetryMetrics
+            .Where(metric => metric.DeviceAssetId == deviceAssetId)
+            .ToListAsync();
+    }
+
     public async Task AddAsync(TelemetryMetric metric)
     {
         await _context.TelemetryMetrics.AddAsync(metric);
