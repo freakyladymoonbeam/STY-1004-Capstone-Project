@@ -25,6 +25,7 @@ builder.Services.AddScoped<ITelemetryMetricRepository, TelemetryMetricRepository
 builder.Services.AddScoped<IDeviceAssetService, DeviceAssetService>();
 builder.Services.AddScoped<ITelemetryMetricService, TelemetryMetricService>();
 builder.Services.AddScoped<IAlertRuleService, AlertRuleService>();
+builder.Services.AddScoped<IMaintenanceLogService, MaintenanceLogService>();
 
 var app = builder.Build();
 

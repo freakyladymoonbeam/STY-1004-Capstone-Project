@@ -24,6 +24,14 @@ public class MaintenanceLogRepository : IMaintenanceLogRepository
         return await _context.MaintenanceLogs.ToListAsync();
     }
 
+    public async Task<IEnumerable<MaintenanceLog>> GetByDeviceAssetIdAsync(
+        int deviceAssetId)
+    {
+        return await _context.MaintenanceLogs
+            .Where(log => log.DeviceAssetId == deviceAssetId)
+            .ToListAsync();
+    }
+
     public async Task AddAsync(MaintenanceLog log)
     {
         await _context.MaintenanceLogs.AddAsync(log);
