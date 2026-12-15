@@ -61,10 +61,10 @@ Architecture Blueprint
 [x] Architecture Blueprint PDF is committed at the project root:
     JWS - STY-1004 - Architecture Blueprint Document.pdf
 [x] PDF was reported as complete for this project because it was already submitted before this analysis.
-[ ] Verify that the PDF includes the system overview/problem statement.
-[ ] Verify that the PDF includes the domain model/class diagram.
-[ ] Verify that the PDF includes the Entity Relationship Diagram.
-[ ] Verify that the PDF includes team contribution logs.
+[X] Verify that the PDF includes the system overview/problem statement.
+[X] Verify that the PDF includes the domain model/class diagram.
+[X] Verify that the PDF includes the Entity Relationship Diagram.
+[X] Verify that the PDF includes team contribution logs.
 [ ] Compare the generated migration tables and columns against the ERD.
 
 Part 1 Submission Checklist
@@ -148,9 +148,9 @@ Presentation and Report
 [ ] Include commit links in the team contributions table.
 
 GitHub and Team Ownership
-[ ] Verify that commits were made under each student's own GitHub account.
+[X] Verify that commits were made under each student's own GitHub account.
 [ ] Verify repository visibility is public.
-[ ] Check that commit authorship emails are associated with the correct GitHub accounts.
+[X] Check that commit authorship emails are associated with the correct GitHub accounts.
     - Current shortlog shows 24 commits by jwarnersmith <jwarner1@mycambrian.ca>.
     - Current shortlog shows 1 commit by Meg <jacquelinews1997@gmail.com>.
 [ ] Ensure every team member can explain their committed code for Q&A.
