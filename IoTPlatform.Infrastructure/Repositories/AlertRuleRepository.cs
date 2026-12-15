@@ -24,6 +24,14 @@ public class AlertRuleRepository : IAlertRuleRepository
         return await _context.AlertRules.ToListAsync();
     }
 
+    public async Task<IEnumerable<AlertRule>> GetByDeviceAssetIdAsync(
+        int deviceAssetId)
+    {
+        return await _context.AlertRules
+            .Where(rule => rule.DeviceAssetId == deviceAssetId)
+            .ToListAsync();
+    }
+
     public async Task AddAsync(AlertRule rule)
     {
         await _context.AlertRules.AddAsync(rule);
