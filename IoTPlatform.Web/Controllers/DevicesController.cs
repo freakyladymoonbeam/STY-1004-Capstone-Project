@@ -3,6 +3,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using IoTPlatform.Application.DTOs;
 using IoTPlatform.Web.Models;
+using IoTPlatform.Domain.Enums;
 
 namespace IoTPlatform.Web.Controllers;
 
@@ -93,9 +94,62 @@ public class DevicesController : Controller
             return RedirectToAction(nameof(Index));
         }
 
+        var errorMessage =
+            await response.Content.ReadAsStringAsync();
+
         ModelState.AddModelError(
             "",
-            "Failed to create device.");
+            errorMessage);
+        
+        return View(model);
+    }
+
+    [HttpGet]
+    public IActionResult UpdateStatus(int id)
+    {
+        var model = new UpdateDeviceStatusViewModel
+        {
+            Id = id
+        };
+
+        return View(model);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> UpdateStatus(
+        UpdateDeviceStatusViewModel model)
+    {
+        var client =
+            _httpClientFactory.CreateClient("IoTPlatformApi");
+
+        var dto = new UpdateDeviceStatusDto
+        {
+            Status = model.Status
+        };
+
+        var json = JsonSerializer.Serialize(dto);
+
+        var content = new StringContent(
+            json,
+            Encoding.UTF8,
+            "application/json");
+
+        var response =
+            await client.PutAsync(
+                $"api/DeviceAssets/{model.Id}/status",
+                content);
+
+        if (response.IsSuccessStatusCode)
+        {
+            return RedirectToAction(nameof(Index));
+        }
+
+        var errorMessage =
+            await response.Content.ReadAsStringAsync();
+
+        ModelState.AddModelError(
+            "",
+            errorMessage);
 
         return View(model);
     }

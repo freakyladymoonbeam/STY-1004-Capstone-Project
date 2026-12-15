@@ -23,6 +23,13 @@
             <td>@device.SerialNumber</td>
             <td>@device.Name</td>
             <td>@device.Status</td>
+            <td>
+                <a asp-action="UpdateStatus"
+                   asp-route-id="@device.Id"
+                   class="btn btn-sm btn-warning">
+                    Update Status
+                </a>
+            </td>
         </tr>
     }
     </tbody>
