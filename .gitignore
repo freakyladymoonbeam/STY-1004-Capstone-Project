@@ -432,3 +432,4 @@ FodyWeavers.xsd
 
 # Other text files to ignore
 *.txt
+*.docx
