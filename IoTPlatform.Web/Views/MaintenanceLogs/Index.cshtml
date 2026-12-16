@@ -1,0 +1,42 @@
+@model IEnumerable<IoTPlatform.Application.DTOs.MaintenanceLogDto>
+
+@{
+    ViewData["Title"] = "Maintenance Logs";
+}
+
+<h1>Maintenance Logs</h1>
+
+<p>Maintenance history for devices in the Industrial IoT platform.</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No maintenance records have been recorded yet.
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Device ID</th>
+                <th>Maintenance Date</th>
+                <th>Technician</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var log in Model)
+            {
+                <tr>
+                    <td>@log.Id</td>
+                    <td>@log.DeviceAssetId</td>
+                    <td>@log.MaintenanceDate.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    <td>@log.Technician</td>
+                    <td>@log.Notes</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

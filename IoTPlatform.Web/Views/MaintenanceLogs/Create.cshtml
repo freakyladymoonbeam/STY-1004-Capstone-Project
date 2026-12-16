@@ -1,0 +1,63 @@
+@model IoTPlatform.Web.Models.CreateMaintenanceLogViewModel
+
+@{
+    ViewData["Title"] = "Record Maintenance";
+}
+
+<h1>Record Maintenance</h1>
+
+<p>Record maintenance work performed on an industrial device.</p>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="DeviceAssetId" class="form-label">
+            Device ID
+        </label>
+        <input asp-for="DeviceAssetId" class="form-control" />
+        <span asp-validation-for="DeviceAssetId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MaintenanceDate" class="form-label">
+            Maintenance Date
+        </label>
+        <input asp-for="MaintenanceDate"
+               type="datetime-local"
+               class="form-control" />
+        <span asp-validation-for="MaintenanceDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Technician" class="form-label">
+            Technician
+        </label>
+        <input asp-for="Technician" class="form-control" />
+        <span asp-validation-for="Technician" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label">
+            Maintenance Notes
+        </label>
+        <textarea asp-for="Notes"
+                  class="form-control"
+                  rows="4"></textarea>
+        <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Save Maintenance Record
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
