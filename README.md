@@ -1,4 +1,4 @@
-# Industrial IoT Asset & Telemetry Platform
+# Smart Factory Equipment Monitoring Platform
 
 **STY-1004 Software Development Capstone Project**  
 **Jacqueline Warner-Smith**
@@ -61,7 +61,7 @@ The solution contains seven projects.
 
 | Project | Responsibility |
 |---|---|
-| IoTPlatform.Domain | Business entities, lifecycle rules, and domain exceptions |
+| IoTPlatform.Domain | Business entities, the SerialNumber value object, lifecycle rules, and domain exceptions |
 | IoTPlatform.Application | DTOs, repository interfaces, and application services |
 | IoTPlatform.Infrastructure | EF Core DbContext, repositories, migrations, and seed loader |
 | IoTPlatform.API | REST API endpoints and Swagger documentation |
@@ -205,13 +205,14 @@ Then run:
 dotnet test
 ```
 
-At the latest verified checkpoint, the solution had **75 passing automated tests**:
+At the latest verified checkpoint, the solution had **83 passing automated tests**:
 
 | Test Category | Tests |
 |---|---:|
 | Domain and repository tests | 45 |
+| SerialNumber value-object tests | 8 |
 | API integration tests | 30 |
-| Total | 75 |
+| Total | 83 |
 
 Repository and API integration tests use isolated SQLite in-memory databases rather than the development SQL Server database.
 
@@ -276,9 +277,10 @@ When running through Docker Compose, the API automatically applies pending EF Co
 
 ## Project Documentation
 
-The repository includes the Part 1 Architecture Blueprint PDF, containing the system overview and architecture documentation.
+The `Documentation` folder contains:
 
-Additional technical documentation is prepared as part of the capstone submission.
+- The Architecture Blueprint PDF (V1 and the current V2), containing the system overview, domain model diagram, and entity relationship diagram.
+- The Technical Report PDF, containing the key design decisions, test summary, and contribution log.
 
 ## Development Notes
 
