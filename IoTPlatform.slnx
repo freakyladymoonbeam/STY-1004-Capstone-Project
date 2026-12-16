@@ -12,5 +12,6 @@
     <Project Path="IotPlatform.UnitTests/IoTPlatform.UnitTests.csproj" />
   </Folder>
   <Project Path="IoTPlatform.API/IoTPlatform.API.csproj" />
+  <Project Path="IoTPlatform.IntegrationTests/IoTPlatform.IntegrationTests.csproj" />
   <Project Path="IoTPlatform.Web/IoTPlatform.Web.csproj" />
 </Solution>
