@@ -1,8 +1,134 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Industrial IoT Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center mb-5">
+    <h1 class="display-4">Industrial IoT Asset & Telemetry Platform</h1>
+
+    <p class="lead text-muted">
+        Manage industrial devices, monitor telemetry,
+        configure alert rules, and track maintenance activities.
+    </p>
+</div>
+
+<div class="container">
+
+    <div class="row g-4">
+
+        <!-- Device Management -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title">Device Management</h3>
+
+                    <p class="card-text">
+                        View registered industrial devices,
+                        create new assets, and manage device
+                        lifecycle statuses.
+                    </p>
+
+                    <a asp-controller="Devices"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        View Devices
+                    </a>
+
+                    <a asp-controller="Devices"
+                       asp-action="Create"
+                       class="btn btn-outline-primary">
+                        Add Device
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Telemetry -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title">Telemetry Monitoring</h3>
+
+                    <p class="card-text">
+                        View measurements collected from
+                        industrial devices and record new
+                        telemetry readings.
+                    </p>
+
+                    <a asp-controller="Telemetry"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        View Telemetry
+                    </a>
+
+                    <a asp-controller="Telemetry"
+                       asp-action="Create"
+                       class="btn btn-outline-primary">
+                        Record Measurement
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert Rules -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title">Alert Rules</h3>
+
+                    <p class="card-text">
+                        Configure minimum and maximum
+                        operating limits for industrial
+                        devices.
+                    </p>
+
+                    <a asp-controller="AlertRules"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        View Alert Rules
+                    </a>
+
+                    <a asp-controller="AlertRules"
+                       asp-action="Create"
+                       class="btn btn-outline-primary">
+                        Create Alert Rule
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Maintenance -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title">Maintenance History</h3>
+
+                    <p class="card-text">
+                        Review maintenance records,
+                        track technician activities,
+                        and document completed work.
+                    </p>
+
+                    <a asp-controller="MaintenanceLogs"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        View Maintenance
+                    </a>
+
+                    <a asp-controller="MaintenanceLogs"
+                       asp-action="Create"
+                       class="btn btn-outline-primary">
+                        Record Maintenance
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+        <p class="text-muted">
+            Industrial IoT Asset & Telemetry Platform
+        </p>
+    </div>
+
 </div>
