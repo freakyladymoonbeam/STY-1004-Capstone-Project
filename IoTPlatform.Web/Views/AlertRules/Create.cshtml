@@ -1,0 +1,59 @@
+@model IoTPlatform.Web.Models.CreateAlertRuleViewModel
+
+@{
+    ViewData["Title"] = "Create Alert Rule";
+}
+
+<h1>Create Alert Rule</h1>
+
+<p>Configure operating limits for an existing industrial device.</p>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="DeviceAssetId" class="form-label">
+            Device ID
+        </label>
+        <input asp-for="DeviceAssetId" class="form-control" />
+        <span asp-validation-for="DeviceAssetId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RuleName" class="form-label">
+            Rule Name
+        </label>
+        <input asp-for="RuleName" class="form-control" />
+        <span asp-validation-for="RuleName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MinValue" class="form-label">
+            Minimum Value
+        </label>
+        <input asp-for="MinValue" class="form-control" />
+        <span asp-validation-for="MinValue" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MaxValue" class="form-label">
+            Maximum Value
+        </label>
+        <input asp-for="MaxValue" class="form-control" />
+        <span asp-validation-for="MaxValue" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Create Alert Rule
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

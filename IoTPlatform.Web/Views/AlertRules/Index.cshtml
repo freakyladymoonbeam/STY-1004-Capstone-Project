@@ -1,0 +1,42 @@
+@model IEnumerable<IoTPlatform.Application.DTOs.AlertRuleDto>
+
+@{
+    ViewData["Title"] = "Alert Rules";
+}
+
+<h1>Alert Rules</h1>
+
+<p>Operating limits configured for devices in the Industrial IoT platform.</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No alert rules have been configured yet.
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Device ID</th>
+                <th>Rule Name</th>
+                <th>Minimum Value</th>
+                <th>Maximum Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var rule in Model)
+            {
+                <tr>
+                    <td>@rule.Id</td>
+                    <td>@rule.DeviceAssetId</td>
+                    <td>@rule.RuleName</td>
+                    <td>@rule.MinValue</td>
+                    <td>@rule.MaxValue</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
