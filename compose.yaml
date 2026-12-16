@@ -43,6 +43,9 @@ services:
       ApiSettings__BaseUrl: "http://api:8080/"
     depends_on:
       - api
+    volumes:
+      - web_dataprotection_keys:/app/keys
 
 volumes:
   sqlserver_data:
+  web_dataprotection_keys:

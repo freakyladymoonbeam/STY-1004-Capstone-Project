@@ -1,4 +1,15 @@
+using Microsoft.AspNetCore.DataProtection;
+
 var builder = WebApplication.CreateBuilder(args);
+
+// Persist Data Protection keys when running in Docker.
+if (builder.Environment.IsProduction())
+{
+    builder.Services.AddDataProtection()
+        .SetApplicationName("IoTPlatform.Web")
+        .PersistKeysToFileSystem(
+            new DirectoryInfo("/app/keys"));
+}
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
