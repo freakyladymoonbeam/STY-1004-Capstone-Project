@@ -14,9 +14,17 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddOpenApi();
 
+var connectionString = builder.Configuration.GetConnectionString(
+    "IoTPlatformDb");
+
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "The database connection string 'IoTPlatformDb' is not configured.");
+}
+
 builder.Services.AddDbContext<IoTPlatformDbContext>(options =>
-    options.UseSqlServer(
-        @"Server=(localdb)\MSSQLLocalDB;Database=IoTPlatformDb;Trusted_Connection=True;TrustServerCertificate=True;"));
+    options.UseSqlServer(connectionString));
 
 builder.Services.AddScoped<IDeviceAssetRepository, DeviceAssetRepository>();
 builder.Services.AddScoped<IAlertRuleRepository, AlertRuleRepository>();
@@ -28,6 +36,18 @@ builder.Services.AddScoped<IAlertRuleService, AlertRuleService>();
 builder.Services.AddScoped<IMaintenanceLogService, MaintenanceLogService>();
 
 var app = builder.Build();
+
+// Apply database migrations only when explicitly enabled.
+// Docker Compose will enable this for the containerized API.
+if (builder.Configuration.GetValue<bool>("Database:ApplyMigrations"))
+{
+    using var scope = app.Services.CreateScope();
+
+    var dbContext = scope.ServiceProvider
+        .GetRequiredService<IoTPlatformDbContext>();
+
+    await dbContext.Database.MigrateAsync();
+}
 
 if (app.Environment.IsDevelopment())
 {

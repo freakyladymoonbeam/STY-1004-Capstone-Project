@@ -3,10 +3,18 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+var apiBaseUrl = builder.Configuration["ApiSettings:BaseUrl"];
+
+if (string.IsNullOrWhiteSpace(apiBaseUrl))
+{
+    throw new InvalidOperationException(
+        "The API base URL is not configured.");
+}
+
 builder.Services.AddHttpClient("IoTPlatformApi", client =>
-    {
-        client.BaseAddress = new Uri("http://localhost:5139/");
-    });
+{
+    client.BaseAddress = new Uri(apiBaseUrl);
+});
 
 var app = builder.Build();
 

@@ -426,3 +426,8 @@ FodyWeavers.xsd
 #*.lscache
 
 Progress-Checklist.txt
+
+# Docker Compose local environment secrets
+.env
+.env.*
+!.env.example
