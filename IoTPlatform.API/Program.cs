@@ -3,6 +3,7 @@ using IoTPlatform.Application.Interfaces;
 using IoTPlatform.Application.Services;
 using IoTPlatform.Infrastructure.Data;
 using IoTPlatform.Infrastructure.Repositories;
+using IoTPlatform.Infrastructure.SeedData;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,6 +48,24 @@ if (builder.Configuration.GetValue<bool>("Database:ApplyMigrations"))
         .GetRequiredService<IoTPlatformDbContext>();
 
     await dbContext.Database.MigrateAsync();
+}
+
+// Load sample data only when explicitly enabled.
+if (builder.Configuration.GetValue<bool>("Database:SeedData"))
+{
+    using var scope = app.Services.CreateScope();
+
+    var dbContext = scope.ServiceProvider
+        .GetRequiredService<IoTPlatformDbContext>();
+
+    var dataDirectory = Path.Combine(
+        AppContext.BaseDirectory,
+        "SeedData",
+        "Data");
+
+    await DatabaseSeeder.SeedAsync(
+        dbContext,
+        dataDirectory);
 }
 
 if (app.Environment.IsDevelopment())

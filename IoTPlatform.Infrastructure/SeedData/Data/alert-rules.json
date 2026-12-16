@@ -1,0 +1,20 @@
+[
+  {
+    "deviceSerialNumber": "DEV-10001",
+    "ruleName": "Boiler Temperature Limits",
+    "minValue": 50,
+    "maxValue": 100
+  },
+  {
+    "deviceSerialNumber": "DEV-10002",
+    "ruleName": "Hydraulic Pressure Limits",
+    "minValue": 20,
+    "maxValue": 80
+  },
+  {
+    "deviceSerialNumber": "DEV-10003",
+    "ruleName": "Cooling Flow Limits",
+    "minValue": 10,
+    "maxValue": 30
+  }
+]

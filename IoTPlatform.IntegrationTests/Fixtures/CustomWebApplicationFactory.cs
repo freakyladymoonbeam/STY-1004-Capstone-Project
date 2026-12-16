@@ -7,6 +7,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using IoTPlatform.Infrastructure.Data;
+using Microsoft.Extensions.Configuration;
+
 
 namespace IoTPlatform.IntegrationTests.Fixtures;
 
@@ -17,6 +19,18 @@ public class CustomWebApplicationFactory
         IWebHostBuilder builder)
     {
         builder.UseEnvironment("Development");
+
+        // Disable database seeding and migrations during integration tests.
+        // Each test creates its own empty SQLite database.
+        builder.ConfigureAppConfiguration((context, config) =>
+        {
+            config.AddInMemoryCollection(
+                new Dictionary<string, string?>
+                {
+                    ["Database:SeedData"] = "false",
+                    ["Database:ApplyMigrations"] = "false"
+                });
+        });
 
         builder.ConfigureTestServices(services =>
         {

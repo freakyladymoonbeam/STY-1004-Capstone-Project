@@ -1,7 +1,7 @@
-using System.Text.RegularExpressions;
 using System.Collections.Generic;
 using IoTPlatform.Domain.Enums;
 using IoTPlatform.Domain.Exceptions;
+using IoTPlatform.Domain.ValueObjects;
 
 namespace IoTPlatform.Domain.Entities;
 
@@ -31,9 +31,7 @@ public class DeviceAsset
         string name,
         DateTime installedDate)
     {
-        ValidateSerialNumber(serialNumber);
-
-        SerialNumber = serialNumber;
+        SerialNumber = new SerialNumber(serialNumber).Value;
         Name = name;
         InstalledDate = installedDate;
         Status = DeviceStatus.Registered;
@@ -64,14 +62,5 @@ public class DeviceAsset
         }
 
         Status = newStatus;
-    }
-
-    private static void ValidateSerialNumber(string serialNumber)
-    {
-        if (!Regex.IsMatch(serialNumber, @"^DEV-\d{5}$"))
-        {
-            throw new DomainException(
-                "Serial number must match format DEV-12345.");
-        }
     }
 }

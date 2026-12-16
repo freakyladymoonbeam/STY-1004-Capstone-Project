@@ -1,0 +1,17 @@
+[
+  {
+    "serialNumber": "DEV-10001",
+    "name": "Boiler Temperature Sensor",
+    "installedDate": "2026-12-01T09:00:00"
+  },
+  {
+    "serialNumber": "DEV-10002",
+    "name": "Hydraulic Pressure Sensor",
+    "installedDate": "2026-12-02T10:00:00"
+  },
+  {
+    "serialNumber": "DEV-10003",
+    "name": "Cooling System Flow Sensor",
+    "installedDate": "2026-12-03T11:00:00"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "deviceSerialNumber": "DEV-10001",
+    "maintenanceDate": "2026-12-05T08:00:00",
+    "technician": "Alex Morgan",
+    "notes": "Inspected boiler temperature sensor and verified readings."
+  },
+  {
+    "deviceSerialNumber": "DEV-10002",
+    "maintenanceDate": "2026-12-06T09:00:00",
+    "technician": "Jordan Lee",
+    "notes": "Completed hydraulic pressure sensor calibration."
+  },
+  {
+    "deviceSerialNumber": "DEV-10003",
+    "maintenanceDate": "2026-12-07T10:00:00",
+    "technician": "Sam Taylor",
+    "notes": "Inspected cooling system flow sensor and checked connections."
+  }
+]
