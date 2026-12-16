@@ -169,7 +169,15 @@ The API is available at:
 
 **API Base Address:** http://localhost:5139
 
-The API's OpenAPI document and Swagger UI are configured for the Development environment. The Docker Compose configuration runs the API in Production mode, so Swagger UI is not exposed by default in Docker.
+**Note:** The API does not have a homepage, so opening the base address directly may display a "Page Not Found" error. This is expected behaviour.
+
+To verify that the API is working, open the following endpoint:
+
+**DeviceAssets Endpoint:** http://localhost:5139/api/DeviceAssets
+
+This returns a JSON array containing registered devices. If the database is empty, then response will be [].
+
+**Swagger / OpenAPI:** Swagger UI is available at http://localhost:5139/swagger  only when running the API locally in the Development environment. Docker Compose runs the API in Production mode, so Swagger UI is disabled by default. This does not indicate an issue with the API.
 
 ### Step 5: Stop the Platform
 
