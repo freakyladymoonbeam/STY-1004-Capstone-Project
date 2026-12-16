@@ -1,0 +1,42 @@
+@model IEnumerable<IoTPlatform.Application.DTOs.TelemetryMetricDto>
+
+@{
+    ViewData["Title"] = "Telemetry Measurements";
+}
+
+<h1>Telemetry Measurements</h1>
+
+<p>Measurements recorded by devices in the Industrial IoT platform.</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No telemetry measurements have been recorded yet.
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Device ID</th>
+                <th>Metric</th>
+                <th>Value</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var metric in Model)
+            {
+                <tr>
+                    <td>@metric.Id</td>
+                    <td>@metric.DeviceAssetId</td>
+                    <td>@metric.MetricName</td>
+                    <td>@metric.Value</td>
+                    <td>@metric.Timestamp.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

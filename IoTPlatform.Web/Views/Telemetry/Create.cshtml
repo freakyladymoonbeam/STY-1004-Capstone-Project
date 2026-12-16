@@ -1,0 +1,61 @@
+@model IoTPlatform.Web.Models.CreateTelemetryMetricViewModel
+
+@{
+    ViewData["Title"] = "Record Telemetry";
+}
+
+<h1>Record Telemetry Measurement</h1>
+
+<p>Enter a new measurement for an existing industrial device.</p>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="DeviceAssetId" class="form-label">
+            Device ID
+        </label>
+        <input asp-for="DeviceAssetId" class="form-control" />
+        <span asp-validation-for="DeviceAssetId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MetricName" class="form-label">
+            Metric Name
+        </label>
+        <input asp-for="MetricName" class="form-control" />
+        <span asp-validation-for="MetricName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Value" class="form-label">
+            Measurement Value
+        </label>
+        <input asp-for="Value" class="form-control" />
+        <span asp-validation-for="Value" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Timestamp" class="form-label">
+            Timestamp
+        </label>
+        <input asp-for="Timestamp"
+               type="datetime-local"
+               class="form-control" />
+        <span asp-validation-for="Timestamp" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Record Measurement
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
