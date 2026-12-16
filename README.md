@@ -5,7 +5,7 @@
 
 ## Project Overview
 
-The Industrial IoT Asset & Telemetry Platform is a C#/.NET application designed to manage industrial equipment, record telemetry measurements, configure operating limits, and maintain equipment service histories.
+The Smart Factory Equipment and Monitoring Platform is a C#/.NET application designed to manage industrial equipment, record telemetry measurements, configure operating limits, and maintain equipment service histories.
 
 The platform uses a layered architecture to separate business rules, application services, database operations, and user-facing interfaces.
 
