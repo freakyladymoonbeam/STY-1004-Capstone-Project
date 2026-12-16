@@ -287,8 +287,8 @@ When running through Docker Compose, the API automatically applies pending EF Co
 
 The `Documentation` folder contains:
 
-- The Architecture Blueprint PDF (V1 and the current V2), containing the system overview, domain model diagram, and entity relationship diagram.
-- The Technical Report PDF, containing the key design decisions, test summary, and contribution log.
+- The Architecture Blueprint PDF from Part 1, detailing the original plan for this project.
+- The Technical Report PDF, which is an updated Architecture Blueprint containing the key design decisions, test summary, and contribution log.
 - The Smart Factory Equipment Management System PowerPoint Presentation, to be presented in class.
 
 ## Development Notes
