@@ -423,11 +423,12 @@ FodyWeavers.xsd
 *.msp
 
 # Official VS Code C# Dev Kit Extension exclusion
-#*.lscache
-
-Progress-Checklist.txt
+#*.lscache.txt
 
 # Docker Compose local environment secrets
 .env
 .env.*
 !.env.example
+
+# Other text files to ignore
+*.txt
